@@ -1,5 +1,6 @@
-# Environment
+# Environment / secrets
 .env
+secrets.txt
 
 # Maven
 target/
@@ -8,7 +9,8 @@ target/
 .classpath
 .project
 .settings/
+.factorypath
+.vscode/
 
 # Logs
 *.log
-secrets.txt
