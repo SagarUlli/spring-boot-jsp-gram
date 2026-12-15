@@ -10,7 +10,7 @@ JSPGram is a Spring Boot REST API for a social media platform where users can re
 - Spring Boot
 - Spring MVC
 - Spring Data JPA (Hibernate)
-- MySQL
+- PostgreSQL (Production) / MySQL (Local)
 - Maven
 - Lombok
 - Bean Validation
@@ -18,6 +18,7 @@ JSPGram is a Spring Boot REST API for a social media platform where users can re
 - Razorpay
 - Spring Security + JWT (jjwt)
 - Redis (OTP storage, feed cache)
+- Docker
 
 ## Features
 
@@ -46,6 +47,9 @@ JSPGram is a Spring Boot REST API for a social media platform where users can re
 - Like and unlike posts
 - Add comments
 - View comments
+- Share posts
+- Bookmark and unbookmark posts (with duplicate state protection)
+- Real-time activity notifications with unread badge counts
 
 ### Premium Membership
 - Razorpay order creation
@@ -58,10 +62,13 @@ JSPGram is a Spring Boot REST API for a social media platform where users can re
 - Generic API response wrapper
 - Centralized exception handling
 - Input validation using Bean Validation
+- Public health check endpoints (`/` and `/api/health` supporting GET and HEAD) monitored via UptimeRobot
+- Wildcard CORS origin pattern support for cross-domain frontends
+- Transactional service boundaries and custom Jackson serialization for Redis caching
 
 ## Database
 
-- MySQL
+- PostgreSQL (Production) & MySQL (Local Development)
 - Spring Data JPA
 - Hibernate ORM
 
@@ -88,7 +95,7 @@ JSPGram is a Spring Boot REST API for a social media platform where users can re
 Authorization: Bearer <token>
 ```
 
-Logout is client-side (discard the token). Public endpoints: `register`, `login`, `verify-otp`, `resend-otp`, `logout`.
+Logout is client-side (discard the token). Public endpoints: `/`, `/api/health`, `register`, `login`, `verify-otp`, `resend-otp`, `logout`.
 
 Accounts created before the JWT migration have an AES-encrypted password; it is converted to BCrypt automatically the first time the user logs in.
 
