@@ -9,7 +9,7 @@ import org.springframework.web.bind.annotation.RestController;
 import lombok.RequiredArgsConstructor;
 
 @RestController
-@RequestMapping("/api")
+@RequestMapping
 @RequiredArgsConstructor
 public class HealthController {
 
@@ -20,7 +20,7 @@ public class HealthController {
 		return ResponseEntity.ok("JSPGram backend is running");
 	}
 
-	@GetMapping("/health")
+	@GetMapping("/api/health")
 	public ResponseEntity<String> healthCheck() {
 		jdbcTemplate.queryForObject("SELECT 1", Integer.class);
 		return ResponseEntity.ok("OK");
