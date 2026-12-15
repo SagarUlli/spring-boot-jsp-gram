@@ -15,6 +15,11 @@ public class HealthController {
 
 	private final JdbcTemplate jdbcTemplate;
 
+	@GetMapping("/")
+	public ResponseEntity<String> home() {
+		return ResponseEntity.ok("JSPGram backend is running");
+	}
+
 	@GetMapping("/health")
 	public ResponseEntity<String> healthCheck() {
 		jdbcTemplate.queryForObject("SELECT 1", Integer.class);
