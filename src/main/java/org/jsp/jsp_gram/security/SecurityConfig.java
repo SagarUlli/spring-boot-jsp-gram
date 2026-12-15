@@ -35,21 +35,18 @@ public class SecurityConfig {
 
 		http
 				// JWT in the Authorization header => no cookies => nothing for CSRF to protect
-				.csrf(AbstractHttpConfigurer::disable)
-				.cors(Customizer.withDefaults())
+				.csrf(AbstractHttpConfigurer::disable).cors(Customizer.withDefaults())
 				.sessionManagement(s -> s.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
-				.formLogin(AbstractHttpConfigurer::disable)
-				.httpBasic(AbstractHttpConfigurer::disable)
+				.formLogin(AbstractHttpConfigurer::disable).httpBasic(AbstractHttpConfigurer::disable)
 				.logout(AbstractHttpConfigurer::disable)
 				.exceptionHandling(e -> e.authenticationEntryPoint(restAuthenticationEntryPoint)
 						.accessDeniedHandler(restAuthenticationEntryPoint))
-				.authorizeHttpRequests(auth -> auth
-						.requestMatchers(HttpMethod.OPTIONS, "/**").permitAll()
+				.authorizeHttpRequests(auth -> auth.requestMatchers(HttpMethod.OPTIONS, "/**").permitAll()
+						.requestMatchers(HttpMethod.GET, "/", "/error", "/api/health").permitAll()
 						.requestMatchers(HttpMethod.GET, "/", "/error").permitAll()
 						.requestMatchers(HttpMethod.POST, "/api/users/register", "/api/users/login",
 								"/api/users/verify-otp", "/api/users/resend-otp", "/api/users/logout")
-						.permitAll()
-						.anyRequest().authenticated())
+						.permitAll().anyRequest().authenticated())
 				.addFilterBefore(new JwtAuthenticationFilter(jwtService), UsernamePasswordAuthenticationFilter.class);
 
 		return http.build();
