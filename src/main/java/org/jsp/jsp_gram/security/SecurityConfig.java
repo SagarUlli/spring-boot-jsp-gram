@@ -42,8 +42,8 @@ public class SecurityConfig {
 				.exceptionHandling(e -> e.authenticationEntryPoint(restAuthenticationEntryPoint)
 						.accessDeniedHandler(restAuthenticationEntryPoint))
 				.authorizeHttpRequests(auth -> auth.requestMatchers(HttpMethod.OPTIONS, "/**").permitAll()
-						.requestMatchers(HttpMethod.GET, "/", "/error", "/api/health").permitAll()
-						.requestMatchers(HttpMethod.GET, "/", "/error").permitAll()
+						// Allows both GET and HEAD (needed by UptimeRobot)
+						.requestMatchers("/", "/error", "/api/health").permitAll()
 						.requestMatchers(HttpMethod.POST, "/api/users/register", "/api/users/login",
 								"/api/users/verify-otp", "/api/users/resend-otp", "/api/users/logout")
 						.permitAll().anyRequest().authenticated())
@@ -62,7 +62,8 @@ public class SecurityConfig {
 			@Value("${app.cors.allowed-origins}") String[] allowedOrigins) {
 
 		CorsConfiguration config = new CorsConfiguration();
-		config.setAllowedOrigins(Arrays.asList(allowedOrigins));
+		// Supports wildcard subdomains like https://react-jsp-gram*.vercel.app
+		config.setAllowedOriginPatterns(Arrays.asList(allowedOrigins));
 		config.setAllowedMethods(List.of("GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"));
 		config.setAllowedHeaders(List.of("*"));
 		config.setAllowCredentials(true);
