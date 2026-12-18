@@ -31,6 +31,8 @@ public class CommentService {
 
 	private final FeedCacheService feedCacheService;
 
+	private final NotificationService notificationService;
+
 	private Post getPostById(int id) {
 
 		return postRepository.findById(id).orElseThrow(() -> new AuthException("Post not found"));
@@ -67,6 +69,8 @@ public class CommentService {
 		comment.setPost(post);
 
 		commentRepository.save(comment);
+
+		notificationService.createCommentNotification(user, post);
 
 		feedCacheService.evict(user.getId());
 

@@ -1,5 +1,6 @@
 package org.jsp.jsp_gram.service;
 
+import org.jsp.jsp_gram.repository.NotificationRepository;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -30,6 +31,10 @@ public class PostService {
 	private final CurrentUserService currentUserService;
 
 	private final FeedCacheService feedCacheService;
+
+	private final NotificationService notificationService;
+
+	private final NotificationRepository notificationRepository;
 
 	private Post getPostById(int id) {
 
@@ -145,6 +150,9 @@ public class PostService {
 
 		validatePostOwner(post, user);
 
+		// Both tables hold foreign keys to the post
+		notificationRepository.deleteByPost(post);
+		postRepository.removeFromBookmarks(post.getId());
 		postRepository.delete(post);
 
 		feedCacheService.evictAuthorAndFollowers(user);
@@ -167,6 +175,8 @@ public class PostService {
 			post.getLikedUsers().add(user);
 
 			postRepository.save(post);
+
+			notificationService.createLikeNotification(user, post);
 
 		}
 
@@ -201,10 +211,12 @@ public class PostService {
 	public ApiResponse<PostResponse> sharePost(int id) {
 		User currentUser = currentUserService.getLoggedInUser();
 
-		Post post = postRepository.findById(id).orElseThrow(() -> new RuntimeException("Post not found"));
+		// Atomic increment: concurrent shares are not lost
+		if (postRepository.incrementShareCount(id) == 0) {
+			throw new AuthException("Post not found");
+		}
 
-		post.setShareCount(post.getShareCount() + 1);
-		post = postRepository.save(post);
+		Post post = getPostById(id);
 
 		feedCacheService.evict(currentUser.getId());
 

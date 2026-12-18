@@ -42,7 +42,7 @@ public class FollowService {
 
 		suggestions.removeIf(u -> u.getId() == user.getId() || user.getFollowing().contains(u));
 
-		List<UserResponse> response = suggestions.stream().map(UserMapper::toResponse).toList();
+		List<UserResponse> response = suggestions.stream().map(u -> UserMapper.toResponse(u, user)).toList();
 
 		return new ApiResponse<>(true, "Suggestions fetched successfully", response);
 	}
@@ -116,7 +116,7 @@ public class FollowService {
 
 		User user = currentUserService.getLoggedInUser();
 
-		List<UserResponse> response = user.getFollowers().stream().map(UserMapper::toResponse).toList();
+		List<UserResponse> response = user.getFollowers().stream().map(u -> UserMapper.toResponse(u, user)).toList();
 
 		return new ApiResponse<>(true, "Followers fetched successfully", response);
 	}
@@ -130,7 +130,7 @@ public class FollowService {
 
 		User user = currentUserService.getLoggedInUser();
 
-		List<UserResponse> response = user.getFollowing().stream().map(UserMapper::toResponse).toList();
+		List<UserResponse> response = user.getFollowing().stream().map(u -> UserMapper.toResponse(u, user)).toList();
 
 		return new ApiResponse<>(true, "Following fetched successfully", response);
 	}

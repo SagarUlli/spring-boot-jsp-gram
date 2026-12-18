@@ -1,5 +1,6 @@
 package org.jsp.jsp_gram.controller;
 
+import jakarta.validation.Valid;
 import java.util.List;
 
 import org.jsp.jsp_gram.dto.ApiResponse;
@@ -36,7 +37,7 @@ public class AuthRestController {
 	}
 
 	@PostMapping("/register")
-	public ApiResponse<Integer> register(@RequestBody RegisterRequest request) {
+	public ApiResponse<Integer> register(@Valid @RequestBody RegisterRequest request) {
 
 		return service.registerRest(request);
 	}

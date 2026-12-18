@@ -1,12 +1,14 @@
 package org.jsp.jsp_gram.model;
 
+import lombok.EqualsAndHashCode;
+import lombok.ToString;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 
-import org.hibernate.annotations.UpdateTimestamp;
+import org.hibernate.annotations.CreationTimestamp;
 import org.springframework.web.multipart.MultipartFile;
 
 import jakarta.persistence.CascadeType;
@@ -26,6 +28,9 @@ import lombok.Data;
 
 @Entity
 @Data
+// Identity is the id only: including relations recurses (Post <-> Comment)
+@EqualsAndHashCode(of = "id")
+@ToString(of = "id")
 public class Post {
 
 	@Id
@@ -39,7 +44,7 @@ public class Post {
 	@Column(nullable = false)
 	private long shareCount = 0;
 
-	@UpdateTimestamp
+	@CreationTimestamp
 	private LocalDateTime postedTime;
 
 	// Post owner

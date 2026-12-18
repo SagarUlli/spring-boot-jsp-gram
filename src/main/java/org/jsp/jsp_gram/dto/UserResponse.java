@@ -26,6 +26,9 @@ public class UserResponse {
 
 	private boolean prime;
 
+	/** Whether the requesting user follows this one. */
+	private boolean following;
+
 	private int postCount;
 	private int followersCount;
 	private int followingCount;

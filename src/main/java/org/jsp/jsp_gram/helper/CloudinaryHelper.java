@@ -1,5 +1,6 @@
 package org.jsp.jsp_gram.helper;
 
+import java.io.UncheckedIOException;
 import java.io.IOException;
 import java.util.Map;
 
@@ -21,7 +22,8 @@ public class CloudinaryHelper {
 		try {
 			map = cloudinary.uploader().upload(file.getBytes(), ObjectUtils.asMap("folder", "jspgram"));
 		} catch (IOException e) {
+			throw new UncheckedIOException("Image upload failed", e);
 		}
-		return (String) map.get("url");
+		return (String) map.get("secure_url");
 	}
 }

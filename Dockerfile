@@ -9,12 +9,15 @@ COPY src ./src
 RUN mvn -q -DskipTests package
 
 # -------- Run Stage --------
-FROM eclipse-temurin:17-jdk
+FROM eclipse-temurin:17-jre
 WORKDIR /app
 
 COPY --from=build /app/target/*.jar app.jar
 
 ENV PORT=8080
 EXPOSE 8080
+
+RUN useradd --system app
+USER app
 
 ENTRYPOINT ["java", "-jar", "app.jar"]

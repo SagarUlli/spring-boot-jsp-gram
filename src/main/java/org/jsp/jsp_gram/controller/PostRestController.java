@@ -7,7 +7,6 @@ import org.jsp.jsp_gram.dto.PostRequest;
 import org.jsp.jsp_gram.dto.PostResponse;
 import org.jsp.jsp_gram.service.PostService;
 import org.springframework.http.MediaType;
-import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
@@ -22,7 +21,6 @@ import lombok.RequiredArgsConstructor;
 @RestController
 @RequestMapping("/api/posts")
 @RequiredArgsConstructor
-@CrossOrigin(origins = "http://localhost:5173", allowCredentials = "true")
 public class PostRestController {
 
 	private final PostService postService;
