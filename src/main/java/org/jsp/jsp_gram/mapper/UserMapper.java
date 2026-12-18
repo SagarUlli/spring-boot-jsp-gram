@@ -12,7 +12,26 @@ public class UserMapper {
     private UserMapper() {
     }
 
+    /** The user's own view: includes contact details. */
     public static UserResponse toResponse(User user) {
+        return toResponse(user, user);
+    }
+
+    /** Public fields only, without posts. For comments. */
+    public static UserResponse toPublicCard(User user) {
+
+        UserResponse response = new UserResponse();
+        response.setId(user.getId());
+        response.setFirstname(user.getFirstname());
+        response.setLastname(user.getLastname());
+        response.setUsername(user.getUsername());
+        response.setImageUrl(user.getImageUrl());
+        response.setPrime(user.isPrime());
+        return response;
+    }
+
+    /** A profile as seen by {@code viewer}. */
+    public static UserResponse toResponse(User user, User viewer) {
 
         if (user == null) {
             return null;
@@ -24,9 +43,15 @@ public class UserMapper {
         response.setFirstname(user.getFirstname());
         response.setLastname(user.getLastname());
         response.setUsername(user.getUsername());
-        response.setEmail(user.getEmail());
-        response.setMobile(user.getMobile());
-        response.setGender(user.getGender());
+
+        // Contact details are private to the account owner
+        if (viewer != null && viewer.getId() == user.getId()) {
+            response.setEmail(user.getEmail());
+            response.setMobile(user.getMobile());
+            response.setGender(user.getGender());
+        }
+
+        response.setFollowing(viewer != null && viewer.getFollowing().contains(user));
 
         response.setBio(user.getBio());
         response.setImageUrl(user.getImageUrl());
@@ -38,7 +63,7 @@ public class UserMapper {
 
         List<PostResponse> posts = user.getPosts()
                 .stream()
-                .map(PostMapper::toResponse)
+                .map(post -> PostMapper.toResponse(post, viewer))
                 .toList();
 
         response.setPosts(posts);

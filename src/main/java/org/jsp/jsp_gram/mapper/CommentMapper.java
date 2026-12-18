@@ -19,7 +19,7 @@ public class CommentMapper {
 
 				comment.getCommentedTime(),
 
-				UserMapper.toResponse(comment.getUser())
+				UserMapper.toPublicCard(comment.getUser())
 
 		);
 

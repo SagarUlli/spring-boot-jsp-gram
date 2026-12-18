@@ -27,6 +27,7 @@ public class ProfileService {
 	/**
 	 * Get logged-in user's profile.
 	 */
+	@Transactional(readOnly = true)
 	public ApiResponse<UserResponse> getMyProfile() {
 
 		User user = currentUserService.getLoggedInUser();
@@ -37,13 +38,14 @@ public class ProfileService {
 	/**
 	 * Get another user's profile.
 	 */
+	@Transactional(readOnly = true)
 	public ApiResponse<UserResponse> getProfile(int id) {
 
-		currentUserService.getLoggedInUser();
+		User viewer = currentUserService.getLoggedInUser();
 
 		User user = userRepository.findById(id).orElseThrow(() -> new AuthException("User not found"));
 
-		return new ApiResponse<>(true, "Profile fetched successfully", UserMapper.toResponse(user));
+		return new ApiResponse<>(true, "Profile fetched successfully", UserMapper.toResponse(user, viewer));
 	}
 
 	/**
@@ -55,9 +57,15 @@ public class ProfileService {
 
 		User user = currentUserService.getLoggedInUser();
 
-		user.setFirstname(request.getFirstname());
-		user.setLastname(request.getLastname());
-		user.setBio(request.getBio());
+		if (request.getFirstname() != null) {
+			user.setFirstname(request.getFirstname());
+		}
+		if (request.getLastname() != null) {
+			user.setLastname(request.getLastname());
+		}
+		if (request.getBio() != null) {
+			user.setBio(request.getBio());
+		}
 
 		if (request.getImage() != null && !request.getImage().isEmpty()) {
 			user.setImageUrl(cloudinaryHelper.saveImage(request.getImage()));

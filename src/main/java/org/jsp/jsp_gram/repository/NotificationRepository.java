@@ -1,5 +1,6 @@
 package org.jsp.jsp_gram.repository;
 
+import org.jsp.jsp_gram.model.Post;
 import java.util.List;
 
 import org.jsp.jsp_gram.model.Notification;
@@ -11,4 +12,6 @@ public interface NotificationRepository extends JpaRepository<Notification, Inte
 	List<Notification> findByRecipientOrderByCreatedTimeDesc(User recipient);
 
 	long countByRecipientAndReadFalse(User recipient);
+
+	void deleteByPost(Post post);
 }

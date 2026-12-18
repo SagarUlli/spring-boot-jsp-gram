@@ -1,5 +1,7 @@
 package org.jsp.jsp_gram.model;
 
+import lombok.EqualsAndHashCode;
+import lombok.ToString;
 import java.time.LocalDateTime;
 
 import jakarta.persistence.Column;
@@ -12,6 +14,9 @@ import lombok.Data;
 
 @Entity
 @Data
+// Identity is the id only: including relations recurses (Post <-> Comment)
+@EqualsAndHashCode(of = "id")
+@ToString(of = "id")
 public class Notification {
 
 	@Id

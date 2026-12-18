@@ -162,16 +162,17 @@ public class UserService {
 		return new ApiResponse<>(true, "Logout Successful");
 	}
 
+	@Transactional(readOnly = true)
 	public ApiResponse<List<UserResponse>> searchUsers(String username) {
 
-		currentUserService.getLoggedInUser();
+		User viewer = currentUserService.getLoggedInUser();
 
 		if (username == null || username.isBlank()) {
 			return new ApiResponse<>(true, "Users fetched successfully", List.of());
 		}
 
 		List<UserResponse> users = userRepository.findByUsernameContainingIgnoreCaseAndVerifiedTrue(username).stream()
-				.map(UserMapper::toResponse).toList();
+				.map(u -> UserMapper.toResponse(u, viewer)).toList();
 
 		return new ApiResponse<>(true, "Users fetched successfully", users);
 	}

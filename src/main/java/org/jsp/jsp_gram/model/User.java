@@ -33,6 +33,8 @@ import lombok.ToString;
 public class User {
 
 	@Id
+	@EqualsAndHashCode.Include
+	@ToString.Include
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	private int id;
 
