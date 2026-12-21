@@ -106,6 +106,34 @@ Accounts created before the JWT migration have an AES-encrypted password; it is 
 
 The feed cache is optional: if Redis is down the feed is read from the database. OTP verification needs Redis.
 
+## Performance
+
+Home feed (`GET /api/posts`), measured against the deployed backend on 21 December 2026.
+
+### Redis feed cache
+
+| Request | Samples | Median | p95 |
+|---|---|---|---|
+| Cache miss | 5 | 1018 ms | - |
+| Cache hit | 50 | 309 ms | 1381 ms |
+
+Caching reduced the median feed response time by 70%.
+
+### Load test
+
+| Concurrent requests | Successful | Median | p95 | Requests/s |
+|---|---|---|---|---|
+| 10 | 200/200 | 387 ms | 898 ms | 19.6 |
+| 25 | 500/500 | 595 ms | 993 ms | 36.4 |
+| 50 | 1000/1000 | 705 ms | 1693 ms | 51.7 |
+
+### Method and limits
+
+- Times are end to end from a single client machine, so they include network latency.
+- Cache misses were taken after waiting 61 s for the cache to expire.
+- The load test used one account, so requests were mostly served from the same cache entry. It does not represent 50 different users.
+- 50 concurrent requests is the highest level tested, not the maximum capacity.
+
 ## Environment variables
 
 | Variable | Required | Notes |
